@@ -8,5 +8,12 @@
                 </arguments>
             </block>
         </referenceBlock>
+        <referenceContainer name="before.body.end">
+            <block class="Magento\Framework\View\Element\Template" name="hans2103.agentready.webmcp" template="Hans2103_AgentReady::webmcp/tools.phtml">
+                <arguments>
+                    <argument name="view_model" xsi:type="object">Hans2103\AgentReady\ViewModel\WebMcp</argument>
+                </arguments>
+            </block>
+        </referenceContainer>
     </body>
 </page>

@@ -25,6 +25,11 @@
                 <vary_html>1</vary_html>
                 <content_signal/>
             </advanced>
+            <webmcp>
+                <enabled>0</enabled>
+                <search>1</search>
+                <result_selector>a.product-item-link</result_selector>
+            </webmcp>
         </agentready>
     </default>
 </config>

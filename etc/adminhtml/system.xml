@@ -126,6 +126,31 @@
                     <comment><![CDATA[Optional Content-Signal header on the Markdown answer (see contentsignals.org), e.g. <code>search=yes, ai-input=yes, ai-train=no</code>. A Content-Signal already on the response is kept. Empty sends none.]]></comment>
                 </field>
             </group>
+            <group id="webmcp" translate="label comment" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>WebMCP</label>
+                <comment><![CDATA[Tools an AI agent in the visitor's browser can call through the WebMCP API (<code>document.modelContext</code>). Browsers without WebMCP ignore them.]]></comment>
+                <field id="enabled" translate="label comment" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>WebMCP tools</label>
+                    <comment>Register the tools below on every storefront page.</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="search" translate="label comment" type="select" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Search tool</label>
+                    <comment><![CDATA[The tool <code>search_products</code>: runs the catalog search and returns the products found, with name, URL and price.]]></comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+                <field id="result_selector" translate="label comment" type="text" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Product link in search results</label>
+                    <comment>CSS selector (as in document.querySelectorAll) of the product name link in the search results. The product price is read from the nearest .product-item around it.</comment>
+                    <depends>
+                        <field id="enabled">1</field>
+                        <field id="search">1</field>
+                    </depends>
+                </field>
+            </group>
         </section>
     </system>
 </config>

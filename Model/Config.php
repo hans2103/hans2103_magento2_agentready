@@ -64,6 +64,9 @@ class Config
             skipActions: $this->value('advanced/skip_actions', $store),
             varyHtml: $this->flag('advanced/vary_html', $store),
             contentSignal: $this->value('advanced/content_signal', $store),
+            webMcp: $this->flag('webmcp/enabled', $store),
+            webMcpSearch: $this->flag('webmcp/search', $store),
+            webMcpResultSelector: $this->value('webmcp/result_selector', $store),
         );
     }
 

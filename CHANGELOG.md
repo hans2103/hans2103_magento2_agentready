@@ -2,6 +2,10 @@
 
 All notable changes to this module. Versions follow calendar versioning `YY.WW.PATCH`.
 
+## 26.49.0
+
+- WebMCP: a `search_products` tool, registered with `document.modelContext.registerTool()` (or `navigator.modelContext` in older Chrome builds), searches the catalog in the background and returns the products found with name, URL and price. Off by default; switch it on under **Stores > Configuration > General > Agent Ready > WebMCP** (#13).
+
 ## 26.48.4
 
 - HEAD requests get the same Link, Vary and Markdown headers as GET, also without Varnish. Magento empties a HEAD body before `controller_front_send_response_before`, so the module saw no HTML and added nothing (#11). Run `bin/magento cache:flush` after updating: a new plugin is registered.

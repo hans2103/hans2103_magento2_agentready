@@ -3,6 +3,7 @@
 Makes a Magento 2 shop readable for AI agents. A port of the Joomla plugin [plg_system_agentready](https://github.com/hans2103/plg_system_agentready).
 
 - **Markdown for Agents**: a request with `Accept: text/markdown` gets a Markdown version of the page (YAML frontmatter, the main content, the page's JSON-LD at the end), the way Cloudflare's Markdown for Agents does on paid plans. HTML stays the default for browsers and crawlers.
+- **WebMCP tools**: a `search_products` tool registered with the browser's WebMCP API (`document.modelContext.registerTool()`), so an AI agent in the visitor's browser can search the catalog and get the products back as data.
 - **Link headers** (RFC 8288) on HTML pages to `llms.txt`, `.well-known/agent-skills/index.json`, `.well-known/ai-catalog.json` (also as `<link rel="ai-catalog">` in the head), `.well-known/mcp/server-card.json`, the sitemap and the Markdown version of the page.
 
 All settings are per store view: **Stores > Configuration > General > Agent Ready**.
@@ -52,6 +53,9 @@ curl -sI https://shop.example.com/ | grep -iE '^(link|vary):'
 | | Also leave out (full action names) | empty |
 | | Vary: Accept on HTML | Yes |
 | | Content-Signal header | empty (none) |
+| WebMCP | WebMCP tools | No |
+| | Search tool | Yes |
+| | Product link in search results | `a.product-item-link` |
 
 The selectors support a small CSS subset: tag, `*`, `#id`, `.class`, `[attr]`, `[attr=value]`, the descendant (space) and child (`>`) combinators, and comma-separated lists. A part with other syntax is skipped.
 
@@ -68,6 +72,14 @@ The Markdown answer has `Content-Type: text/markdown; charset=utf-8`, an `x-mark
 ### Magewire and Web API requests
 
 Only GET and HEAD pages are converted; POST requests are left alone. Magento itself answers a request whose `Accept` header names no media type its Web API renderers know, such as `Accept: text/markdown` alone, with HTTP 500 (`Server cannot match any of the given Accept HTTP header media type(s)`). Magewire update requests (Hyvä Checkout) go through that renderer, so an agent that sends them with only `text/markdown` gets a 500, with or without this module. Seen on Magento 2.4.9; a normal browser or agent that also accepts `application/json` or `*/*` is not affected.
+
+### WebMCP
+
+With **WebMCP tools** on, every storefront page loads `Hans2103_AgentReady::js/webmcp.js` at the end of the body (a plain script file, no inline JavaScript, so a Content Security Policy needs nothing extra). In a browser with the WebMCP API it registers `search_products`; other browsers skip it.
+
+`search_products` takes `query` (required) and `limit` (1-50, default 10). It fetches the catalog search results page in the background, with the visitor's own cookies, and returns `{query, url, count, results: [{name, url, price}]}`. The names and URLs come from **Product link in search results**; the price is the `data-price-amount` of the final price inside the nearest `.product-item`, which both Luma and Hyvä render. The page itself does not change.
+
+The tool is registered with an `AbortSignal` that is aborted when the page is unloaded. A theme can also expose a form declaratively, with `toolname` and `tooldescription` on the `<form>` and `toolparamdescription` on its fields; the module does not change theme markup.
 
 ### Varnish and CDNs
 
