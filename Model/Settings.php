@@ -31,7 +31,7 @@ final readonly class Settings
      *
      * @since  26.48.0
      */
-    public const DEFAULT_REMOVE_SELECTORS = 'script, style, noscript, template, svg, canvas, iframe, object, embed, form, button, input, select, textarea, nav, dialog, [hidden], [aria-hidden=true], .sidebar, .messages, .toolbar';
+    public const DEFAULT_REMOVE_SELECTORS = 'script, style, noscript, template, svg, canvas, iframe, object, embed, button, input, select, textarea, nav, dialog, [hidden], [aria-hidden=true], .sidebar, .messages, .toolbar';
 
     /**
      * Default selector of the product link in the search results (Luma and Hyvä).

@@ -43,7 +43,7 @@ curl -sI https://shop.example.com/ | grep -iE '^(link|vary):'
 |---|---|---|
 | Markdown | Markdown version | No |
 | | Main content (CSS selectors, first match wins) | `main, [role=main], #maincontent, article, body` |
-| | Leave out (CSS selectors) | scripts, media, forms, `nav`, hidden elements, `.sidebar`, `.messages`, `.toolbar` |
+| | Leave out (CSS selectors) | scripts, media, form controls, `nav`, hidden elements, `.sidebar`, `.messages`, `.toolbar` |
 | | Frontmatter / JSON-LD | Yes / Yes |
 | Link headers | Link headers | No |
 | | llms.txt, agent skills index, AI catalog, MCP Server Card | Auto |

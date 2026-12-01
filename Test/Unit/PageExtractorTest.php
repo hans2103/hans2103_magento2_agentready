@@ -131,4 +131,25 @@ HTML;
         self::assertNull(PageExtractor::extract('<body><p>x</p></body>', 'main', '', 'https://example.com/'));
         self::assertNull(PageExtractor::extract('<body><p>x</p></body>', 'a:hover', '', 'https://example.com/'));
     }
+
+    public function testClosingTagInsideScriptDoesNotEndTheScript(): void
+    {
+        $html = '<html><head><script type="application/ld+json">{"@type":"Thing","name":"a</b>"}</script></head>'
+            . '<body><main><div><p>Before</p>'
+            . '<script>const t = `<form class="x"><input></div>`; leakedCode(t);</script>'
+            . '<script type="text/x-template"><SPAN>not text</SPAN></script>'
+            . '<p>After</p></div></main></body></html>';
+
+        $page = PageExtractor::extract($html, 'main', self::REMOVE, 'https://example.com/');
+
+        self::assertNotNull($page);
+        self::assertStringNotContainsString('leakedCode', $page->contentHtml);
+        self::assertStringNotContainsString('not text', $page->contentHtml);
+        self::assertStringContainsString('Before', $page->contentHtml);
+        self::assertStringContainsString('After', $page->contentHtml);
+        self::assertSame(['Thing', 'a</b>'], [
+            json_decode($page->jsonLd[0], true)['@type'] ?? null,
+            json_decode($page->jsonLd[0], true)['name'] ?? null,
+        ]);
+    }
 }

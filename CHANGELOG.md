@@ -2,6 +2,15 @@
 
 All notable changes to this module. Versions follow calendar versioning `YY.WW.PATCH`.
 
+## 26.49.1
+
+**Upgrade note:** `form` is no longer in the default **Leave out** list. A store that saved its own list in the admin keeps it; remove `form` from it to get product lists on Hyvä category pages.
+
+- Product lists on Hyvä category and search pages stay in the Markdown: Hyvä renders every product tile as an add-to-cart `<form>`, and the default **Leave out** list removed all of them. The form controls (`input`, `select`, `textarea`, `button`) are still left out (#15).
+- No more JavaScript in the Markdown: libxml parses HTML4, where a `<script>` ends at the first `</` followed by a letter, so a JavaScript string such as `` `<div></div>` `` ended the script early. `</` inside `<script>` and `<style>` is now escaped as `<\/` before parsing; JSON-LD stays valid (#15).
+- No more Alpine.js code in the Markdown: libxml does not accept an attribute name starting with `@` (`@click="() => open = true"`) and ended the tag at the `>` of the arrow. Such names become `x-on:` before parsing (#15).
+- A continued line in a list item that is four or more spaces past the item's content moves back to the item's content, so it no longer renders as a code block (#15).
+
 ## 26.49.0
 
 - WebMCP: a `search_products` tool, registered with `document.modelContext.registerTool()` (or `navigator.modelContext` in older Chrome builds), searches the catalog in the background and returns the products found with name, URL and price. Off by default; switch it on under **Stores > Configuration > General > Agent Ready > WebMCP** (#13).
