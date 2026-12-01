@@ -22,7 +22,7 @@
                 </field>
                 <field id="remove_selectors" translate="label comment" type="textarea" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
                     <label>Leave out</label>
-                    <comment>CSS selectors of elements inside the main content that stay out of the Markdown, separated by commas: scripts, menus, forms, the sidebar. JSON-LD is always kept and added at the end.</comment>
+                    <comment>CSS selectors of elements inside the main content that stay out of the Markdown, separated by commas: scripts, menus, form controls, the sidebar. JSON-LD is always kept and added at the end. Leave whole forms in: Hyvä renders every product tile as a form.</comment>
                     <depends>
                         <field id="enabled">1</field>
                     </depends>

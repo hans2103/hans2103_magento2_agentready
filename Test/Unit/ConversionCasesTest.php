@@ -102,6 +102,14 @@ final class ConversionCasesTest extends TestCase
                 '<a href="#slider-end" class="sr-only focus:not-sr-only">Carrousel overslaan</a><a class="action skip gallery-next-area" href="#gallery-next">Naar het einde van de galerij</a><p>Product</p><span id="slider-end"></span>',
                 'Product',
             ],
+            'Hyvä product list: the add-to-cart form stays, its controls go' => [
+                "<ol class=\"products\">\n<li>\n    <form method=\"post\" action=\"/checkout/cart/add\" class=\"product-item\">\n        <input type=\"hidden\" name=\"product\" value=\"1\">\n        <div><a href=\"/pomp.html\"><img src=\"/pomp.jpg\" alt=\"Pomp\"></a></div>\n        <div>\n            <div><span>Op voorraad</span></div>\n            <div><a class=\"product-item-link\" href=\"/pomp.html\">Pomp</a></div>\n            <div><span>€ 7,49</span></div>\n        </div>\n        <button type=\"submit\">In winkelwagen</button>\n    </form>\n</li>\n</ol>",
+                "1. [![Pomp](https://shop.example.com/pomp.jpg)](https://shop.example.com/pomp.html)\n\n    Op voorraad\n\n    [Pomp](https://shop.example.com/pomp.html)\n\n    € 7,49",
+            ],
+            'Alpine @-attribute with an arrow function' => [
+                '<div id="review-form" x-data="{ open: false }" @click.window="if (a > b) { $nextTick(() => $refs.body.focus()) }" @hashchange.window="open = true"><p>Schrijf een review</p><img src="/a.jpg" alt="Bel @ ons" title="x @click=y"></div>',
+                "Schrijf een review\n\n![Bel @ ons](https://shop.example.com/a.jpg \"x @click=y\")",
+            ],
             'label of a removed control removed' => [
                 '<p>Prijs</p><label for="qty">Aantal</label><input id="qty" name="qty" type="number"><label><input type="checkbox" name="gift"> Cadeauverpakking</label><label for="elsewhere">Blijft</label><p>Einde</p>',
                 "Prijs\n\nBlijft\n\nEinde",

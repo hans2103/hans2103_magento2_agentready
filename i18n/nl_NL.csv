@@ -5,7 +5,7 @@ Markdown,Markdown
 "Main content",Hoofdinhoud
 "CSS selectors for the element that holds the main content, separated by commas. The first one that matches is used. Supported: tag, #id, .class, [attribute] and [attribute=value], combined with a space or &gt;.","CSS-selectors voor het element met de hoofdinhoud, gescheiden door komma's. De eerste die past wordt gebruikt. Ondersteund: tag, #id, .class, [attribuut] en [attribuut=waarde], gecombineerd met een spatie of &gt;."
 "Leave out",Weglaten
-"CSS selectors of elements inside the main content that stay out of the Markdown, separated by commas: scripts, menus, forms, the sidebar. JSON-LD is always kept and added at the end.","CSS-selectors van elementen in de hoofdinhoud die niet in de Markdown komen, gescheiden door komma's: scripts, menu's, formulieren, de zijbalk. JSON-LD blijft altijd bewaard en komt aan het eind."
+"CSS selectors of elements inside the main content that stay out of the Markdown, separated by commas: scripts, menus, form controls, the sidebar. JSON-LD is always kept and added at the end. Leave whole forms in: Hyvä renders every product tile as a form.","CSS-selectors van elementen in de hoofdinhoud die niet in de Markdown komen, gescheiden door komma's: scripts, menu's, formuliervelden, de zijbalk. JSON-LD blijft altijd bewaard en komt aan het eind. Laat hele formulieren staan: Hyvä toont elke producttegel als formulier."
 Frontmatter,Frontmatter
 "Start the Markdown with a YAML block holding the title, description and image of the page.","Begin de Markdown met een YAML-blok met de titel, beschrijving en afbeelding van de pagina."
 JSON-LD,JSON-LD
