@@ -26,6 +26,7 @@ Model/Config/Source/      LinkMode (Auto / Yes / No)
 Observer/ProcessResponse  controller_front_send_response_before: applies ResponseChanges
 Plugin/KeepHeadBody       keeps the HEAD body Magento clears (Model/Response/HeadBody), etc/frontend/di.xml
 ViewModel/AiCatalog       <link rel="ai-catalog"> in head.additional
+ViewModel/WebMcp          config of view/frontend/web/js/webmcp.js (before.body.end); Model/WebMcpTools builds it
 view/frontend/  i18n/{en_US,nl_NL}.csv  Test/Unit/  .github/workflows/{ci,release}.yml
 ```
 

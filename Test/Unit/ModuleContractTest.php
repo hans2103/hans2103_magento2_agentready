@@ -108,6 +108,7 @@ final class ModuleContractTest extends TestCase
 
         self::assertFalse($settings->markdown, 'Markdown is off after installation');
         self::assertFalse($settings->linkHeaders, 'Link headers are off after installation');
+        self::assertFalse($settings->webMcp, 'WebMCP tools are off after installation');
 
         self::assertSame(Settings::DEFAULT_CONTENT_SELECTOR, $defaults['markdown/content_selector']);
         self::assertSame(Settings::DEFAULT_REMOVE_SELECTORS, $defaults['markdown/remove_selectors']);
@@ -128,6 +129,9 @@ final class ModuleContractTest extends TestCase
             'advanced/skip_actions'   => $settings->skipActions,
             'advanced/vary_html'      => $settings->varyHtml,
             'advanced/content_signal' => $settings->contentSignal,
+            'webmcp/enabled'          => $settings->webMcp,
+            'webmcp/search'           => $settings->webMcpSearch,
+            'webmcp/result_selector'  => $settings->webMcpResultSelector,
         ];
 
         foreach ($map as $path => $value) {

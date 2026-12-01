@@ -34,6 +34,13 @@ final readonly class Settings
     public const DEFAULT_REMOVE_SELECTORS = 'script, style, noscript, template, svg, canvas, iframe, object, embed, form, button, input, select, textarea, nav, dialog, [hidden], [aria-hidden=true], .sidebar, .messages, .toolbar';
 
     /**
+     * Default selector of the product link in the search results (Luma and Hyvä).
+     *
+     * @since  26.49.0
+     */
+    public const DEFAULT_RESULT_SELECTOR = 'a.product-item-link';
+
+    /**
      * @param   boolean  $markdown         Answer Accept: text/markdown with Markdown
      * @param   string   $contentSelector  Comma-separated selectors for the main content
      * @param   string   $removeSelectors  Comma-separated selectors left out of the Markdown
@@ -51,6 +58,9 @@ final readonly class Settings
      * @param   string   $skipActions      Extra full action names that stay HTML (see ExcludedPages)
      * @param   boolean  $varyHtml         Send Vary: Accept with HTML pages too
      * @param   string   $contentSignal    Content-Signal header for the Markdown answer ('' = none)
+     * @param   boolean  $webMcp           Register WebMCP tools on storefront pages
+     * @param   boolean  $webMcpSearch     Register the search_products tool
+     * @param   string   $webMcpResultSelector  CSS selector of the product link in the search results
      *
      * @since   26.48.0
      */
@@ -72,6 +82,9 @@ final readonly class Settings
         public string $skipActions = '',
         public bool $varyHtml = true,
         public string $contentSignal = '',
+        public bool $webMcp = false,
+        public bool $webMcpSearch = true,
+        public string $webMcpResultSelector = self::DEFAULT_RESULT_SELECTOR,
     ) {
     }
 
@@ -85,5 +98,17 @@ final readonly class Settings
     public function contentSelector(): string
     {
         return trim($this->contentSelector) === '' ? self::DEFAULT_CONTENT_SELECTOR : trim($this->contentSelector);
+    }
+
+    /**
+     * The search result selector, or the default when the setting is empty.
+     *
+     * @return  string
+     *
+     * @since   26.49.0
+     */
+    public function webMcpResultSelector(): string
+    {
+        return trim($this->webMcpResultSelector) === '' ? self::DEFAULT_RESULT_SELECTOR : trim($this->webMcpResultSelector);
     }
 }

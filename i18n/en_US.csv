@@ -38,3 +38,11 @@ Advanced,Advanced
 "Auto (when the file exists in pub/)","Auto (when the file exists in pub/)"
 Yes,Yes
 No,No
+WebMCP,WebMCP
+"Tools an AI agent in the visitor's browser can call through the WebMCP API (<code>document.modelContext</code>). Browsers without WebMCP ignore them.","Tools an AI agent in the visitor's browser can call through the WebMCP API (<code>document.modelContext</code>). Browsers without WebMCP ignore them."
+"WebMCP tools","WebMCP tools"
+"Register the tools below on every storefront page.","Register the tools below on every storefront page."
+"Search tool","Search tool"
+"The tool <code>search_products</code>: runs the catalog search and returns the products found, with name, URL and price.","The tool <code>search_products</code>: runs the catalog search and returns the products found, with name, URL and price."
+"Product link in search results","Product link in search results"
+"CSS selector (as in document.querySelectorAll) of the product name link in the search results. The product price is read from the nearest .product-item around it.","CSS selector (as in document.querySelectorAll) of the product name link in the search results. The product price is read from the nearest .product-item around it."
